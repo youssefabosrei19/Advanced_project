@@ -206,7 +206,7 @@ Every prediction from the app or API: timestamp, source (app-manual, app-csv or 
 
 **Q48. Does the Docker setup work?**
 
-A Dockerfile (python 3.13-slim) and docker-compose.yml start the app on port 8501 and the API on port 8000 with a shared volume for the database. Docker is not installed on our development machine, so the images were not built or tested locally; the files are provided but untested.
+Yes. A Dockerfile (python 3.13-slim) and docker-compose.yml start the app on port 8501 and the API on port 8000 with a shared volume for the database. We built the image and ran both services with docker compose (Docker inside WSL2): both started, every endpoint answered, and predictions were logged to the shared database volume.
 
 **Q49. How is the code tested?**
 
@@ -232,4 +232,4 @@ The data is a Dec 2016 snapshot. Sales are physical retail estimates from VGChar
 
 **Q54. What would you do next?**
 
-Report a time-based split (train on older years, test on the newest), add recent data including digital sales, calibrate the probabilities, add prediction intervals (quantile regression), and test the Docker images on a machine with Docker.
+Report a time-based split (train on older years, test on the newest), add recent data including digital sales, calibrate the probabilities, add prediction intervals (quantile regression), and deploy the API to a hosted server.

@@ -597,7 +597,7 @@ def build_report(M, E, X):
     add(bullets([
         "<b>SQLite.</b> Every prediction from the app or API is stored (time, source, inputs as JSON, outputs, models, threshold) in <font face='Courier'>data/predictions.db</font>; the path can be changed with VGS_DB_FILE.",
         "<b>Docker.</b> A Dockerfile (python:3.13-slim) and docker-compose.yml start the app on port 8501 and the API on 8000, sharing a volume for the database. "
-        "<b>Docker is not installed on the development machine, so the images were not built or run locally; these files are provided but untested.</b>",
+        "<b>Tested locally with docker compose</b> (Docker inside WSL2): the image builds, both services start, the app and every API endpoint respond, and predictions are written to the shared database volume.",
         "<b>Tests.</b> pytest covers the cleaning fixes, feature engineering, clean and messy sample predictions, the missing-column error and the API endpoints.",
         f"<b>Artifacts.</b> Models trained {meta['trained_at'][:10]} with scikit-learn {meta['sklearn_version']}; best models: {meta['best_model']['regression']} (regression) and {meta['best_model']['classification']} (classification)."]))
 
@@ -609,7 +609,7 @@ def build_report(M, E, X):
                ["Dynamic decision threshold", "Slider updates precision, recall, F1, confusion matrix and PR curve live", "Threshold lab page"],
                ["Database integration", "SQLite log of every prediction from app and API, viewable and exportable", "vgs/db.py, History page"],
                ["REST API", "FastAPI with typed request models, validation errors (422) and automatic docs", "api/main.py"],
-               ["Docker", "One image, two services via docker compose (untested locally, see section 12)", "Dockerfile, docker-compose.yml, start.sh"]], [1.6, 4, 1.8]))
+               ["Docker", "One image, two services via docker compose (built and run locally, see section 12)", "Dockerfile, docker-compose.yml, start.sh"]], [1.6, 4, 1.8]))
 
     # ---- 14
     S.append(P("14. Limitations and future work", H1))
@@ -622,7 +622,7 @@ def build_report(M, E, X):
         f"<b>Modest accuracy.</b> R² of about {f2(rl['r2_log'])} and F1 of about {f2(lg['f1'])} leave a lot unexplained; marketing spend, brand strength and price are not in the data (release month was added in E10 and helped). One split and no confidence intervals: small differences between close models are not conclusive.",
         f"<b>Release month comes from a second scrape.</b> It is matched by title and platform, and {pct(1 - X['e10_match']['matched'], 0)} of games found no date; the model treats those as unknown. A few matches may pick the wrong edition. The app asks only for the month.",
         "<b>Hit definition and segments.</b> The 1M threshold is a choice. Segments use sales, so they describe the market rather than predict it.",
-        "<b>Future work.</b> A time-based split; recent data including digital sales; probability calibration; prediction intervals (quantile regression); a segment model that does not use sales; building and testing the Docker images."]))
+        "<b>Future work.</b> A time-based split; recent data including digital sales; probability calibration; prediction intervals (quantile regression); a segment model that does not use sales; a hosted API deployment."]))
 
     doc = ReportDoc(str(REPORTS / "Technical_Report.pdf"), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm,
                             topMargin=1.8 * cm, bottomMargin=1.8 * cm, title="Video Game Success Predictor - Technical Report",

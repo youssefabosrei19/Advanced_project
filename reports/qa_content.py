@@ -240,8 +240,9 @@ def build(M, E, X):
          "Every prediction from the app or API: timestamp, source (app-manual, app-csv or api), inputs as JSON, predicted sales, hit probability, "
          "decision, segment, models and threshold. The History page reads it and can export it. The database path comes from VGS_DB_FILE."),
         ("Does the Docker setup work?",
-         "A Dockerfile (python 3.13-slim) and docker-compose.yml start the app on port 8501 and the API on port 8000 with a shared volume for the database. "
-         "Docker is not installed on our development machine, so the images were not built or tested locally; the files are provided but untested."),
+         "Yes. A Dockerfile (python 3.13-slim) and docker-compose.yml start the app on port 8501 and the API on port 8000 with a shared volume for the database. "
+         "We built the image and ran both services with docker compose (Docker inside WSL2): both started, every endpoint answered, "
+         "and predictions were logged to the shared database volume."),
         ("How is the code tested?",
          "pytest covers cleaning fixes, impossible years, feature engineering, clean and messy sample predictions, the missing-required-column error, and the API endpoints (health, models, predict, CSV, 422)."),
     ])
@@ -260,7 +261,7 @@ def build(M, E, X):
          "n_platforms counts later ports, a slight look-ahead. The split is grouped by title, but a sequel can still be tested after its earlier entries trained the model; that is realistic for a studio planning a sequel. The hit cutoff of 1M is a choice, and segments describe the market rather than predict it."),
         ("What would you do next?",
          "Report a time-based split (train on older years, test on the newest), add recent data including digital sales, calibrate the probabilities, add prediction intervals (quantile regression), "
-         "and test the Docker images on a machine with Docker."),
+         "and deploy the API to a hosted server."),
     ])
 
     n = 0
